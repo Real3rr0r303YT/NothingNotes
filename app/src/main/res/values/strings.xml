@@ -41,6 +41,12 @@
     <string name="action_pin">Pin</string>
     <string name="action_unpin">Unpin</string>
     <string name="action_delete">Delete</string>
+    <string name="action_share">Share</string>
+    <string name="editor_reading_time">%d min read</string>
+    <plurals name="editor_words">
+        <item quantity="one">%d word</item>
+        <item quantity="other">%d words</item>
+    </plurals>
     <string name="action_cancel">Cancel</string>
     <string name="action_open">Open</string>
 

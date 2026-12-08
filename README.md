@@ -10,6 +10,7 @@ Pure OLED black, dot-matrix typography, a whisper of red. And not a single byte 
 - **OLED black UI** (`#000000`) in Nothing OS style: dot-matrix titles and timestamps
   (built-in 5×7 font, no font downloads), a subtle dot-grid background, red accents.
 - **Notes overview** in grid or list view, pinning, instant search.
+- **Share & stats**: send a note to any app as Markdown, with word count and reading time in the editor.
 - **Editor with Markdown**: headings, **bold**, *italic*, ~~strike~~, `code`, quotes,
   lists, code blocks, rules – with a formatting toolbar and live preview.
 - **To-do lists**: `- [ ]` items, tappable checkboxes in preview, progress indicator,
@@ -84,6 +85,7 @@ tiefschwarzes OLED-Design, Dot-Matrix-Schrift, feine rote Akzente.
 - **Rein lokale Speicherung** (SQLite/Room), optional **AES-256-verschlüsselt** über den Android Keystore.
 - **„Alle Daten löschen“** entfernt Notizen, Einstellungen, Caches und den Schlüssel.
 - **Markdown & To-do-Listen**, Raster- oder Listenansicht, Anheften, Suche.
+- **Teilen & Statistik**: Notiz als Markdown an jede App senden, Wortzahl und Lesezeit im Editor.
 - **Deutsch & Englisch** – folgt der Systemsprache oder lässt sich in den Einstellungen umschalten.
 
 ## License

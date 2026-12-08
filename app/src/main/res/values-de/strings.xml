@@ -39,6 +39,12 @@
     <string name="action_pin">Anheften</string>
     <string name="action_unpin">Lösen</string>
     <string name="action_delete">Löschen</string>
+    <string name="action_share">Teilen</string>
+    <string name="editor_reading_time">%d Min. Lesezeit</string>
+    <plurals name="editor_words">
+        <item quantity="one">%d Wort</item>
+        <item quantity="other">%d Wörter</item>
+    </plurals>
     <string name="action_cancel">Abbrechen</string>
     <string name="action_open">Öffnen</string>
 

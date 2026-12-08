@@ -25,9 +25,7 @@ class TextStatsTest {
 
     @Test
     fun `markdown syntax is not counted`() {
-        assertEquals(7, TextStats.words("# Shopping list
-- [ ] buy **fresh** milk
-> don’t forget"))
+        assertEquals(7, TextStats.words("# Shopping list\n- [ ] buy **fresh** milk\n> don’t forget"))
     }
 
     @Test
@@ -37,9 +35,7 @@ class TextStatsTest {
 
     @Test
     fun `empty note has no words`() {
-        assertEquals(0, TextStats.words("  
-# 
-- "))
+        assertEquals(0, TextStats.words("  \n# \n- "))
     }
 
     @Test

@@ -18,6 +18,10 @@
 
 package com.real3rr0r303yt.nothingnotes.ui.editor
 
+import android.content.Context
+import android.content.Intent
+import androidx.compose.ui.platform.LocalContext
+import com.real3rr0r303yt.nothingnotes.markdown.TextStats
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
@@ -48,6 +52,7 @@ import androidx.compose.material.icons.outlined.FormatItalic
 import androidx.compose.material.icons.outlined.FormatQuote
 import androidx.compose.material.icons.outlined.FormatSize
 import androidx.compose.material.icons.outlined.PushPin
+import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.StrikethroughS
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material3.MaterialTheme
@@ -87,6 +92,7 @@ fun EditorScreen(
     viewModel: EditorViewModel = viewModel(factory = EditorViewModel.Factory),
 ) {
     var confirmDelete by remember { mutableStateOf(false) }
+    val context = LocalContext.current
     val locale = LocalConfiguration.current.locales[0]
 
     val leave = {
@@ -114,6 +120,11 @@ fun EditorScreen(
                 contentDescription = stringResource(if (viewModel.pinned) R.string.action_unpin else R.string.action_pin),
                 tint = if (viewModel.pinned) NothingRed else NothingWhite,
                 onClick = viewModel::togglePin,
+            )
+            NothingIconButton(
+                icon = Icons.Outlined.Share,
+                contentDescription = stringResource(R.string.action_share),
+                onClick = { shareNote(context, viewModel.title.text, viewModel.content.text) },
             )
             NothingIconButton(
                 icon = Icons.Outlined.DeleteOutline,
@@ -152,6 +163,17 @@ fun EditorScreen(
                 },
                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 12.dp),
             )
+
+            val words = TextStats.words(viewModel.content.text)
+            if (words > 0) {
+                Text(
+                    context.resources.getQuantityString(R.plurals.editor_words, words, words) + " · " +
+                        stringResource(R.string.editor_reading_time, TextStats.readingMinutes(words)),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = NothingGrey,
+                    modifier = Modifier.padding(bottom = 12.dp),
+                )
+            }
 
             val progress = Checklist.progress(viewModel.content.text)
             if (progress.hasTasks) {
@@ -211,6 +233,20 @@ fun EditorScreen(
             onDismiss = { confirmDelete = false },
         )
     }
+}
+
+/** Hands the note to any app as plain Markdown text; nothing leaves the device unless the user picks a target. */
+private fun shareNote(context: Context, title: String, content: String) {
+    val text = listOf(title.trim().takeIf { it.isNotEmpty() }?.let { "# $it" }, content.trim())
+        .filterNotNull().filter { it.isNotEmpty() }.joinToString("
+
+")
+    if (text.isEmpty()) return
+    val send = Intent(Intent.ACTION_SEND)
+        .setType("text/plain")
+        .putExtra(Intent.EXTRA_TEXT, text)
+        .apply { if (title.isNotBlank()) putExtra(Intent.EXTRA_SUBJECT, title.trim()) }
+    context.startActivity(Intent.createChooser(send, null))
 }
 
 @Composable

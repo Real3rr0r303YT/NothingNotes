@@ -238,9 +238,7 @@ fun EditorScreen(
 /** Hands the note to any app as plain Markdown text; nothing leaves the device unless the user picks a target. */
 private fun shareNote(context: Context, title: String, content: String) {
     val text = listOf(title.trim().takeIf { it.isNotEmpty() }?.let { "# $it" }, content.trim())
-        .filterNotNull().filter { it.isNotEmpty() }.joinToString("
-
-")
+        .filterNotNull().filter { it.isNotEmpty() }.joinToString("\n\n")
     if (text.isEmpty()) return
     val send = Intent(Intent.ACTION_SEND)
         .setType("text/plain")

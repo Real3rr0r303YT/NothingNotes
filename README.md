@@ -15,6 +15,7 @@ Pure OLED black, dot-matrix typography, a whisper of red. And not a single byte 
   lists, code blocks, rules – with a formatting toolbar and live preview.
 - **To-do lists**: `- [ ]` items, tappable checkboxes in preview, progress indicator,
   automatic list continuation on Enter.
+- **Markdown export**: all notes as `.md` files in one `.zip` (Obsidian, Joplin, any editor), saved wherever you choose.
 - **Home screen widget**: dot-matrix header, note count and a one-tap “+ NEW” button – it never shows titles or content.
 - **English & German**: follows the system language, or pick one in Settings
   (also available in Android's per-app language settings on Android 13+).
@@ -85,6 +86,7 @@ tiefschwarzes OLED-Design, Dot-Matrix-Schrift, feine rote Akzente.
 - **Rein lokale Speicherung** (SQLite/Room), optional **AES-256-verschlüsselt** über den Android Keystore.
 - **„Alle Daten löschen“** entfernt Notizen, Einstellungen, Caches und den Schlüssel.
 - **Markdown & To-do-Listen**, Raster- oder Listenansicht, Anheften, Suche.
+- **Markdown-Export**: alle Notizen als `.md`-Dateien in einer `.zip` (Obsidian, Joplin, jeder Editor).
 - **Teilen & Statistik**: Notiz als Markdown an jede App senden, Wortzahl und Lesezeit im Editor.
 - **Deutsch & Englisch** – folgt der Systemsprache oder lässt sich in den Einstellungen umschalten.
 

@@ -22,6 +22,11 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.material.icons.outlined.FileDownload
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -106,6 +111,19 @@ fun SettingsScreen(
     var confirmDonate by remember { mutableStateOf(false) }
     val wipedMessage = stringResource(R.string.settings_delete_all_done)
     val noBrowserMessage = stringResource(R.string.donate_no_browser)
+    val scope = rememberCoroutineScope()
+    val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        scope.launch {
+            val count = viewModel.exportMarkdown(context.contentResolver, uri)
+            val message = if (count != null) {
+                context.resources.getQuantityString(R.plurals.settings_export_done, count, count)
+            } else {
+                context.getString(R.string.settings_export_failed)
+            }
+            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+        }
+    }
 
     Column(Modifier.fillMaxSize()) {
         NothingTopBar(title = stringResource(R.string.settings_title), onBack = onBack)
@@ -187,6 +205,25 @@ fun SettingsScreen(
             // --- Data -----------------------------------------------------
             SectionLabel(stringResource(R.string.settings_section_data))
             SettingsCard {
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .clickable(enabled = !busy) { exportLauncher.launch("nothing-notes.zip") }
+                        .padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(Icons.Outlined.FileDownload, null, tint = NothingWhite)
+                    Spacer(Modifier.width(16.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(stringResource(R.string.settings_export_title), color = NothingWhite)
+                        Text(
+                            stringResource(R.string.settings_export_text),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = NothingGrey,
+                        )
+                    }
+                }
+                CardDivider()
                 Row(
                     Modifier
                         .fillMaxWidth()

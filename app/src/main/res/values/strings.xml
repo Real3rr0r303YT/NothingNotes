@@ -82,6 +82,13 @@
     <string name="settings_secure_text">Hides your notes from screenshots, screen recordings and the recent apps overview.</string>
 
     <string name="settings_section_data">DATA</string>
+    <string name="settings_export_title">Export as Markdown</string>
+    <string name="settings_export_text">All notes as .md files in one .zip, for Obsidian or any editor. The file is not encrypted.</string>
+    <string name="settings_export_failed">Couldn’t save the file</string>
+    <plurals name="settings_export_done">
+        <item quantity="one">%d note exported</item>
+        <item quantity="other">%d notes exported</item>
+    </plurals>
     <string name="settings_delete_all_title">Delete all data</string>
     <string name="settings_delete_all_text">Removes every note, all settings and the encryption key.</string>
     <string name="dialog_delete_all_title">Delete everything?</string>

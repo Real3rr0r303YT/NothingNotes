@@ -18,6 +18,12 @@
 
 package com.real3rr0r303yt.nothingnotes.ui.settings
 
+import android.content.ContentResolver
+import android.net.Uri
+import com.real3rr0r303yt.nothingnotes.data.MarkdownBackup
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withContext
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.ViewModel
@@ -71,6 +77,15 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
 
     fun setSecureScreen(enabled: Boolean) = viewModelScope.launch {
         container.settings.setSecureScreen(enabled)
+    }
+
+    /** Writes every note as Markdown into a .zip at [uri]; returns the count, or null on failure. */
+    suspend fun exportMarkdown(resolver: ContentResolver, uri: Uri): Int? = withContext(Dispatchers.IO) {
+        runCatching {
+            val notes = container.notes.notes.first()
+            resolver.openOutputStream(uri, "wt")!!.use { it.write(MarkdownBackup.build(notes)) }
+            notes.size
+        }.getOrNull()
     }
 
     fun deleteAllData(onDone: () -> Unit) {

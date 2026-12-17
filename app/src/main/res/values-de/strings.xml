@@ -80,6 +80,13 @@
     <string name="settings_secure_text">Verbirgt deine Notizen in Screenshots, Bildschirmaufnahmen und der Übersicht der letzten Apps.</string>
 
     <string name="settings_section_data">DATEN</string>
+    <string name="settings_export_title">Als Markdown exportieren</string>
+    <string name="settings_export_text">Alle Notizen als .md-Dateien in einer .zip, für Obsidian oder jeden Editor. Die Datei ist nicht verschlüsselt.</string>
+    <string name="settings_export_failed">Datei konnte nicht gespeichert werden</string>
+    <plurals name="settings_export_done">
+        <item quantity="one">%d Notiz exportiert</item>
+        <item quantity="other">%d Notizen exportiert</item>
+    </plurals>
     <string name="settings_delete_all_title">Alle Daten löschen</string>
     <string name="settings_delete_all_text">Entfernt alle Notizen, alle Einstellungen und den Schlüssel.</string>
     <string name="dialog_delete_all_title">Alles löschen?</string>
